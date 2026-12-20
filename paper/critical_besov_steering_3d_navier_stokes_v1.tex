@@ -1,0 +1,677 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,booktabs,enumitem,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Tiny Critical Besov Changes Steer 3D Navier-Stokes Flows Anywhere and Trigger Prescribed Self-Similar Blow-Up},
+  pdfauthor={Dave Goel}
+}
+
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Bq}{\dot B^{-1}_{\infty,q}}
+\newcommand{\Bspace}{\mathcal B_X}
+\newcommand{\Torus}{\mathbb T^3}
+
+\title[Critical Besov Steering for 3D Navier--Stokes]{Tiny Critical Besov Changes Steer 3D Navier--Stokes Flows Anywhere and Trigger Prescribed Self-Similar Blow-Up}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q30, 76D05; Secondary 35B44, 42B35}
+\keywords{Navier--Stokes equations, critical Besov spaces, steering, finite-time blow-up, global regularity, self-similar profiles}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25456572}{First version: \detokenize{December 20, 2026}}.\footnotemark[1]\quad This version: \detokenize{December 20, 2026}.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We show that for the unforced three-dimensional periodic Navier--Stokes equations,
+arbitrarily small smooth changes of the initial velocity in $\Bq$, $2<q\le\infty$,
+can steer a smooth flow arbitrarily close in $H^1$ to any smooth divergence-free
+target of the same mean in arbitrarily short time. The approximation is uniform and
+continuous over compact families, and may preserve any finite set of initial Fourier
+coefficients. In particular, data giving global smooth solutions are dense among
+smooth data in these norms. Assuming the nonzero backward discretely self-similar
+profile of Alp\"oge and Buckmaster, data with any prescribed sufficiently short
+smooth lifespan are also dense. A continuous finite-dimensional correction turns
+approximate steering into exact blow-up at the prescribed time. The threshold $q=2$
+is sharp by small-data regularity. More generally, the dividing condition for
+symmetric norms on the sequence of weighted dyadic amplitudes is control of the
+square sum.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{\detokenize{2026-12-20, 16:05 UTC}} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes/tree/v1}).
+\item \textbf{\detokenize{2026-12-20, 16:05 UTC}} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25456572}{doi:10.5281/zenodo.\detokenize{25456572}} (latest version at \href{https://doi.org/10.5281/zenodo.25456571}{doi:10.5281/zenodo.\detokenize{25456571}}).
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{Introduction and main results}
+Work on $\Torus=\mathbb R^3/\mathbb Z^3$ at viscosity one:
+\begin{equation}\label{eq:NS}
+ \partial_t u-\Delta u+(u\cdot\nabla)u+\nabla p=0,\qquad
+ \operatorname{div}u=0,\qquad u(0)=u_0.
+\end{equation}
+Write $\mathcal V$ for the real smooth divergence-free mean-zero fields,
+with the smooth topology, and $T_*(u_0)$ for the maximal smooth lifespan.
+For a fixed nonzero mean one reduces to this setting by a Galilean transformation.
+We use the following consequences of our construction.
+\begin{itemize}
+\item A high-frequency perturbation of the initial data can produce a
+prescribed velocity change to high accuracy in a strong norm. No force is applied.
+\item One can steer to a small-data regime, or, given a backward profile,
+to a singular solution selected by a finite-dimensional correction. The perturbations
+can be trigonometric polynomials supported above any fixed frequency.
+\end{itemize}
+
+\begin{theorem}\label{thm:outcome}
+Let $2<q\le\infty$, $b\in\mathcal V$, $\epsilon>0$, and let
+$F\subset\mathbb Z^3$ be finite. Among the trigonometric polynomial data
+$u_0\in\mathcal V$ with
+\[
+ \|u_0-b\|_{\Bq}<\epsilon,\qquad
+ \widehat u_0(k)=\widehat b(k)\quad(k\in F),
+\]
+there is a datum with $T_*(u_0)=\infty$.
+Assume in addition the profile hypothesis in Section~\ref{sec:landing}.
+There exists $T_0>0$, depending only on the profile construction, such that
+for each $0<T<T_0$ there is a datum as above with $T_*(u_0)=T$ and
+$\|\nabla u(t)\|_2\asymp(T-t)^{-1/4}$ near $T$.
+For $1\le q\le 2$, all sufficiently small smooth data in $\Bq$ are global.
+\end{theorem}
+
+The approximation result underlying both constructions is independent of the profile.
+\begin{theorem}\label{thm:steering}
+Let $2<q\le\infty$, $b\in\mathcal V$, and let $\lambda\mapsto V_\lambda$
+be a continuous map into $\mathcal V$ from a compact metric space $\Lambda$.
+Given $\epsilon,\delta,\tau>0$ and a finite $F\subset\mathbb Z^3$, there are
+a common time $0<s<\tau$ and a continuous family $u_{0,\lambda}\in\mathcal V$
+such that $T_*(u_{0,\lambda})>s$ and, uniformly in $\lambda$,
+\[
+ \widehat u_{0,\lambda}|_F=\widehat b|_F,\qquad
+ \|u_{0,\lambda}-b\|_{\Bq}<\epsilon,\qquad
+ \|u_\lambda(s)-V_\lambda\|_{H^1}<\delta .
+\]
+One may take $u_{0,\lambda}-b$ to be a trigonometric polynomial with
+frequencies in a common finite set disjoint from $F$. Alternatively the
+initial fields themselves may all be taken to be trigonometric polynomials.
+\end{theorem}
+
+For finite $q$ the density statements extend to the whole mean-zero solenoidal
+Besov space by smooth approximation. At $q=\infty$ we claim density only in
+the norm closure of smooth fields. The smallness here allows large kinetic energy.
+
+\medskip
+\noindent\textbf{Prior results.}
+Bourgain and Pavlovi\'c \cite[Theorem 1.1]{BP} proved norm inflation at
+$q=\infty$. Cheskidov and Dai \cite[Theorem 1.1 and (4.13)--(4.17)]{CD}
+obtained periodic norm inflation for $q>2$ and used the two polarizations
+appearing below in coordinate directions. Chen, Liu and Yin
+\cite[Section 1.2]{CLY} use a related distribution of amplitudes across
+scales for nonuniqueness with rough initial data and smoothness at positive
+times. Here we approximate the entire endpoint, including all unwanted
+modes, continuously in the target. Our proof uses one pair at a time and
+chooses the frequencies in reverse chronological order.
+
+Alp\"oge and Buckmaster \cite{AB} derive smooth finite-time blow-up from a
+backward profile. They describe a separate certificate for the existence of
+the profile. Our blow-up theorem is an implication from the profile hypothesis.
+Jaswal \cite[Theorem 1.2]{Jaswal} obtains local perturbations small in $L^p$
+for $p<3$ and $H^\sigma$ for $\sigma<1/2$. A spatial rescaling alone
+does not make a fixed profile small in a scale-invariant norm. We use the
+finite-dimensional correction from that construction after the fast waves
+have dissipated.
+
+\subsection{The dyadic norm and the regular side of the threshold}
+Use Fourier modes $\exp(2\pi i k\cdot x)$. Fix a smooth dyadic partition
+$\sum_{j\in\mathbb Z}\varphi(2^{-j}k)=1$ for $k\ne0$,
+with $\varphi$ supported in $1/2\le |k|\le 2$.
+Let $\Delta_j$ denote its multipliers. For mean-zero smooth fields set
+\[
+ d_j(f)=2^{-j}\|\Delta_j f\|_\infty,\qquad
+ \|f\|_{\Bq}=\|d(f)\|_{\ell^q}.
+\]
+The negative tail is zero. On the other side rapid Fourier decay makes
+the sequence summable. Smooth Fourier cutoffs converge in this norm for
+smooth fields. For finite $q$, truncation of the dyadic expansion gives
+smooth density since the multipliers have uniformly bounded convolution
+norm and only boundedly many neighboring blocks overlap.
+
+In fact, for any symmetric sequence norm $X$ we use
+$\|f\|_{\Bspace}=\|d(f)\|_X$. We require just a norm on finite sequences
+invariant under permutations, insertion of zeros and signs, monotone
+under coordinatewise domination in absolute value, and normalized on a
+single unit vector. Use the norm limit of finite truncations on $\ell^1$,
+which exists by $\|\cdot\|_X\le\|\cdot\|_1$.
+The regular case is the inequality
+\begin{equation}\label{eq:regular}
+ \|z\|_2\le C_X\|z\|_X\qquad\text{for all finite sequences }z.
+\end{equation}
+Whenever \eqref{eq:regular} fails, the steering and density conclusions
+for $q>2$ in both theorems hold with $\Bspace$ as initial norm.
+For $X=\ell^q$ failure is equivalent to $q>2$.
+
+To see the regular case, extend the field periodically to $\mathbb R^3$.
+In the heat characterization of $\mathrm{BMO}^{-1}$ in \cite{KT}, bounding
+the spatial averages by suprema gives
+\[
+ \|f\|_{\mathrm{BMO}^{-1}}^2
+ \lesssim \int_0^\infty\|e^{t\Delta}f\|_\infty^2\,dt
+ \lesssim \sum_{i,j} d_i(f)d_j(f)\frac{2^{i+j}}{2^{2i}+2^{2j}}
+ \lesssim \|d(f)\|_2^2 .
+\]
+Indeed on block $j$ the heat bound is $C\exp(-c2^{2j}t)$ times its
+supremum norm. Insert a smooth annular cutoff equal to one on the block,
+rescale and integrate by parts four times in the Euclidean kernel.
+Its $L^1$ norm is bounded by a polynomial in $2^{2j}t$ times an exponential
+decay, and periodization preserves the bound. The last sum uses convolution
+with $2^{-|i-j|}$. Thus \eqref{eq:regular} gives global smoothness for small
+smooth data by Koch and Tataru \cite[Theorem 2]{KT} in the periodic form of
+\cite[Proposition 1.3]{Jaswal}. The latter also gives stability up to any
+fixed time strictly before $T_*(b)$ for sufficiently small changes in this norm.
+
+\section{A pair of high frequencies produces one prescribed mode}
+\label{sec:pulse}
+
+We use the Wiener norm $\|v\|_A=\sum_{\ell\in\mathbb Z^3}|\widehat v(\ell)|$
+with Euclidean norms on the coefficients. The key point is to estimate the
+entire velocity left after the high frequencies have dissipated. This allows
+one to repeat the construction in the presence of any fixed smooth background.
+
+\begin{lemma}\label{lem:pulse}
+Fix $k\in\mathbb Z^3\setminus\{0\}$, a unit vector $e\perp k$ proportional
+to an integer vector, and $n\in\mathbb Z^3\setminus\{0\}$ perpendicular to
+both $k$ and $e$. For a positive integer $N$ put
+\[
+ K=2\pi |k|,\qquad M=2\pi N|n|,\qquad
+ \alpha=2\pi N n\cdot x,\qquad \beta=2\pi k\cdot x.
+\]
+Given real numbers $a,b,c$, set
+\begin{align}
+ h_N(x)&=M\left[a\,\frac{k}{|k|}\cos\alpha
+          +e\big(b\cos(\alpha+\beta)+c\sin(\alpha+\beta)\big)\right],
+ \label{eq:pulse-data}\\
+ D(x)&=\frac{Ka}{4}\,e\big(b\sin\beta-c\cos\beta\big).
+ \label{eq:pulse-output}
+\end{align}
+There is an absolute $\eta>0$ with the following property.
+For $|a|+|b|+|c|\le\eta$ and $v$ in a compact set of real, mean-zero,
+divergence-free fields in $A$, the mild solution $u_N$ with datum $v+h_N$
+exists up to $t_N=2M^{-2}\log M$ for all sufficiently large $N$, and
+\[
+ \|u_N(t_N)-v-D\|_A\longrightarrow 0 .
+\]
+The threshold and convergence are uniform over these coefficients and
+backgrounds for fixed $k,e,n$.
+\end{lemma}
+
+\begin{proof}
+Write $\mathbb P$ for the Leray projection and use the signed bilinear map
+\[
+ \mathcal B(f,g)(t)=-\int_0^t e^{(t-s)\Delta}
+       \mathbb P\operatorname{div}(f\otimes g)(s)\,ds ,
+ \qquad (f\otimes g)_{ij}=f_i g_j .
+\]
+Here the divergence contracts the second index. Convolution of Fourier
+coefficients and the multiplier bound
+$\sup_{\rho\ge0}\rho e^{-(t-s)\rho^2}\le C(t-s)^{-1/2}$ give
+\begin{equation}\label{eq:pulse-bilinear}
+ \|\mathcal B(f,g)(t)\|_A
+ \le C\int_0^t (t-s)^{-1/2}\|f(s)\|_A\|g(s)\|_A\,ds .
+\end{equation}
+
+Let $H(t)=e^{t\Delta}h_N$. The two waves in \eqref{eq:pulse-data}
+are solenoidal and acquire factors $e^{-M^2t}$ and $e^{-(M^2+K^2)t}$.
+Only the first wave advects the second. In fact $e$ annihilates both
+phases under directional differentiation, while the derivative along
+$k/|k|$ annihilates $\alpha$ and sends $\beta$ to $K$. Both resulting
+frequencies are perpendicular to $e$, so the projection leaves them unchanged.
+Set $G(\theta)=(Ka/4)e\,(b\sin\theta-c\cos\theta)$, so that $D=G(\beta)$.
+Then
+\[
+ -\mathbb P\operatorname{div}(H\otimes H)(s)
+   =2M^2 e^{-(2M^2+K^2)s}
+      \big[ D+G(2\alpha+\beta)\big].
+\]
+The squared spatial frequencies in the two heat integrals are $K^2$
+and $4M^2+K^2$. Integrating gives the exact formula
+\begin{equation}\label{eq:pulse-exact}
+ \mathcal B(H,H)(t)
+  = e^{-K^2t}(1-e^{-2M^2t})
+       \left[D+e^{-2M^2t}G(2\alpha+\beta)\right].
+\end{equation}
+In particular this term is bounded in $A$ by $C K\eta^2$ uniformly
+in $N,t$, and at $t_N$ it converges uniformly in $A$ to $D$.
+
+Write $u_N=H+w$. The equation for $w$ is
+\[
+ w=e^{t\Delta}v+\mathcal B(H,H)+\mathcal B(H,w)
+                  +\mathcal B(w,H)+\mathcal B(w,w).
+\]
+For $X_T=C([0,T];A)$ with the supremum norm, the two mixed terms at
+$t\le T$ have combined norm at most
+\begin{equation}\label{eq:pulse-mixed}
+ C\eta \|w\|_{X_T} J(M^2t),\qquad
+ J(z)=\int_0^z \frac{e^{-r}}{\sqrt{z-r}}\,dr .
+\end{equation}
+Indeed $\|H(s)\|_A\le M\eta e^{-M^2s}$ in \eqref{eq:pulse-bilinear}.
+For $z\le1$ we have $J(z)\le 2\sqrt z$, and for $z\ge1$ splitting at
+$z/2$ gives $J(z)\le C z^{-1/2}$. Choose $\eta$ so that the mixed
+linear operator has norm at most $1/4$ on every $X_T$.
+Take $R$ equal to twice $1+\sup_v\|v\|_A+CK\eta^2$, using the bound
+from \eqref{eq:pulse-exact}. On the ball of radius $R$ the quadratic
+term has Lipschitz constant at most $C\sqrt T R$. With $T=t_N$ this is
+at most $1/4$ for all large $N$. Hence the displayed equation is a
+contraction of the ball into itself.
+
+At $t_N$ the mixed terms tend to zero by \eqref{eq:pulse-mixed}, and
+\[
+ \|H(t_N)\|_A\le \eta/M,\qquad
+ \|\mathcal B(w,w)(t_N)\|_A\le C\sqrt{t_N}R^2 .
+\]
+Strong continuity of the heat semigroup on $A$ is uniform on compact
+sets of data, by contractivity and finite approximation. Together with
+\eqref{eq:pulse-exact} this proves the assertion.
+\end{proof}
+
+\section{Uniform steering}
+
+\subsection{The local flow}
+Here are details of the continuity used to compose the short time intervals.
+Write $S_t v$ for the smooth solution at time $t$ from a smooth datum $v$
+as long as it exists. Equation \eqref{eq:pulse-bilinear} gives local
+existence and uniqueness of a mild flow in $C([0,t_0];A)$, with $t_0>0$
+uniform on bounded sets. Indeed, on a ball of radius twice a positive
+upper bound for the data norm, the Lipschitz constant for the quadratic
+map is at most $C\sqrt{t_0}$ times the radius. Uniqueness among all
+continuous mild solutions follows by applying the difference estimate
+on sufficiently short successive intervals.
+
+At every fixed sufficiently short positive time the flow is also
+continuous from bounded $A$ data to $H^1$. To see this, run the contraction
+in the norm
+\[
+ \sup_{0\le t\le t_0}\sum_{k}e^{2\pi\sqrt t |k|}|\widehat u(t,k)|,
+\]
+requiring continuity of the weighted coefficient sequence into $\ell^1$.
+The linear operator has norm at most $e^{1/4}$. The same bilinear bound
+holds with a new constant, since
+$\sqrt t\le\sqrt s+\sqrt{t-s}$ and
+$\sup_{\rho\ge0}\rho e^{\sqrt{t-s}\rho-(t-s)\rho^2}\le C(t-s)^{-1/2}$.
+Continuity of the integral follows by splitting off a short interval
+next to $t$ using this integrable bound and using dominated convergence
+on the rest. This also proves smoothing to every spatial order at
+positive time. With smooth data one has continuity at zero in each
+polynomially weighted Fourier norm by the same local argument with
+submultiplicative weights $(1+|k|)^m$ and uniqueness. The equation
+then gives the time derivatives and the mean-zero pressure by Fourier
+projection. In particular a continuous $A$ solution with smooth data on
+a closed interval is smooth there and extends a little further.
+
+For a compact family of solutions on a common closed interval, one can
+therefore perturb their initial data sufficiently little in $A$ to ensure
+existence to the same endpoint with arbitrarily small uniform error in
+$A$. More explicitly, if their $A$ norms are bounded by $B$, partition
+the interval into finitely many pieces with lengths in the local existence
+range for $B+1$. On each piece the difference of two solutions in supremum
+norm is at most a fixed multiple of the initial difference by contraction.
+Take the initial difference small enough that the propagated errors remain
+below one. This argument also gives continuity over compact parameter spaces
+when all data give solutions on the specified interval, by first applying
+it around each individual trajectory.
+
+\subsection{Adding the initial waves in reverse order}
+Fix a finite ordered list of pairs as in Lemma~\ref{lem:pulse}, with the
+integer directions fixed, the fast frequencies still free, and the small
+coefficients continuous in $\lambda\in\Lambda$. Denote the corresponding
+increments by $D_{j,\lambda}$, $1\le j\le m$. Let $v_\lambda$ be a continuous
+family in $\mathcal V$. For any $\rho,\tau'>0$, we can choose the fast
+frequencies independently of $\lambda$ so that for a common $0\le t<\tau'$,
+\begin{equation}\label{eq:composition}
+ \sup_\lambda\left\|S_t\left(v_\lambda+\sum_{j=1}^m h_{j,\lambda}\right)
+             -v_\lambda-\sum_{j=1}^m D_{j,\lambda}\right\|_A<\rho .
+\end{equation}
+Here $h_{j,\lambda}$ means \eqref{eq:pulse-data} at the chosen frequency.
+We can put all Fourier supports above any fixed radius and make the sets
+of dyadic blocks meeting different pairs disjoint.
+
+The empty list has $t=0$. For a nonempty list apply induction to entries
+$2,\ldots,m$ with background $v_\lambda+D_{1,\lambda}$, using time budget
+$\tau'/2$ and error $\rho/2$. This fixes a time $t'$ and all the later
+waves. The resulting trajectories start at
+\[
+ w_\lambda=v_\lambda+D_{1,\lambda}+\sum_{j=2}^m h_{j,\lambda}.
+\]
+By the preceding continuity argument, data uniformly close enough to
+$w_\lambda$ in $A$ give trajectories up to $t'$ with endpoint error less
+than $\rho/2$ relative to $S_{t'}w_\lambda$. Now use the first pair at a
+much higher frequency with compact background
+$v_\lambda+\sum_{j=2}^m h_{j,\lambda}$. The lemma gives the required
+closeness to $w_\lambda$ at a time $t_N<\tau'/2$. Use $t=t_N+t'$.
+All waves are present initially. The sum in \eqref{eq:composition} is
+obtained by the evolution of a single unforced solution.
+
+\subsection{Cost and approximation}
+Suppose that \eqref{eq:regular} fails. Choose a nonnegative finite vector
+$z=(z_i)$ with $\sum_i z_i^2=1$ and $\|z\|_X$ as small as needed, by
+normalization of vectors witnessing the failure. Then $\max_i z_i\le\|z\|_X$.
+For $\ell^q$, $q>2$, one may take $m$ equal entries $m^{-1/2}$, at cost
+$m^{1/q-1/2}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:steering}]
+First choose a fixed positive time $\sigma<\tau/2$ in the uniform local
+existence range for data within one in $A$ of the targets, so small that
+\[
+ \sup_\lambda\|S_\sigma V_\lambda-V_\lambda\|_{H^1}<\delta/2 .
+\]
+This is possible by the local argument with weight $1+|k|$ and compactness.
+For this fixed $\sigma$, choose $0<\rho<1/2$ so that an initial $A$ error
+less than $2\rho$ from the targets gives an $H^1$ error less than $\delta/2$
+from their evolved values at $\sigma$, uniformly in the parameter.
+
+By truncating the Fourier series of $V_\lambda-b$ uniformly in $A$ to
+error less than $\rho$, we get a finite sum of terms
+\[
+ e\big(B_\lambda\sin(2\pi k\cdot x)+C_\lambda\cos(2\pi k\cdot x)\big).
+\]
+Indeed $k^\perp$ has a basis consisting of unit vectors in integer
+directions. Choose an integer $n\ne0$ along $k\times e$ for each term.
+The real coefficients are continuous and bounded. For each such term take
+one pair per entry of $z$, using in \eqref{eq:pulse-data} the coefficients
+\[
+ a_i=z_i,\qquad b_i=4B_\lambda z_i/K,\qquad c_i=-4C_\lambda z_i/K .
+\]
+By \eqref{eq:pulse-output} these increments sum exactly to the term.
+Each coefficient triple has absolute sum bounded by $C_* z_i$, where
+$C_*$ depends just on the finite target approximation. Take $\|z\|_X$
+so small that $C_*\|z\|_X\le\eta$.
+
+Apply \eqref{eq:composition} with background $b$, error $\rho$ and
+time budget $\tau/2$, excluding $F$. We may require $M>K$ for every
+pair. Each pair then meets at most a fixed number of dyadic blocks, all
+having $2^j$ comparable to $M$. On each such block its weighted supremum
+norm is bounded by $C C_*z_i$ by the Fourier formula. For one target term
+list the first occupied block of each pair, then the second occupied
+block of each pair, and so on. Each list padded with zeros has $X$ norm
+at most $C C_*\|z\|_X$ by symmetry and monotonicity. Summing over the
+bounded number of lists and the fixed number of target terms shows
+\[
+ \left\|\sum h_{j,\lambda}\right\|_{\Bspace}\le C_{**}\|z\|_X,
+\]
+with $C_{**}$ independent of the length of $z$ and all fast frequencies.
+We impose $C_{**}\|z\|_X<\epsilon$ at the time of choosing the vector.
+
+At time $t$ in \eqref{eq:composition} the $A$ error from the targets is
+less than $2\rho$. Evolution for the additional time $\sigma$ gives the
+claim at $s=t+\sigma$. The initial perturbation is a continuous finite sum
+of waves. For polynomial initial fields, first truncate $b$ preserving $F$
+at cost less than $\epsilon/2$ in $\Bspace$, and use the remaining tolerance
+for the construction.
+\end{proof}
+
+For a common nonzero mean $m$, subtract it from the initial field and
+all targets. After steering, add it back and translate by $mt$, using
+$u(t,x)=m+v(t,x-mt)$ for the mean-zero solution $v$. Allocate half the
+$H^1$ tolerance to this translation of the targets. It suffices to shrink
+the time budget first, by compactness and continuity of translations.
+
+For the global assertion of Theorem~\ref{thm:outcome}, take target zero
+and use the polynomial initial fields in Theorem~\ref{thm:steering}.
+By \cite[Proposition 1.3]{Jaswal} at zero, sufficiently small $H^1$ norm
+gives global smoothness for smooth fields, since it controls $H^{1/2}$.
+Restart at the steering time. This proves the assertion without a profile.
+
+\section{From approximate steering to blow-up}\label{sec:landing}
+
+We use the following profile hypothesis of Alp\"oge and Buckmaster
+\cite[(1.2)--(1.3)]{AB}. There are $S>0$, $R\in O(3)$ and smooth fields
+$(W,P)$ on $\mathbb R\times\mathbb R^3$, with $W$ vector-valued and
+not identically zero and $P$ scalar, such that
+\begin{align*}
+ \partial_s W+\tfrac12 W+\tfrac12(y\cdot\nabla)W-\Delta W
+             +(W\cdot\nabla)W+\nabla P &=0,
+ &\operatorname{div} W&=0,\\
+ W(s+S,y)&=R W(s,R^{-1}y),
+\end{align*}
+and, uniformly in $s$ and $y$,
+\[
+ |W(s,y)|+(1+|y|)|\nabla W(s,y)|\le C_W(1+|y|)^{-1}.
+\]
+Our implication from this hypothesis uses only the analytic construction
+in \cite[Sections 2--6]{AB}. The separate step from a numerical
+certificate to a profile is treated in \cite[Section 7]{AB}.
+We assume the profile and do not verify the certificate.
+
+\subsection{A continuous choice of the correction}
+
+Write $\mathbb T_L^3=\mathbb R^3/L\mathbb Z^3$ and let $X_L$ be the real
+space of mean-zero divergence-free $H^1$ fields there, with norm
+$\|v\|_{X_L}=\|\nabla v\|_{L^2([-L/2,L/2)^3)}$.
+Write $\Pi_L$ for periodization with period $L$.
+Jaswal \cite[Lemma 2.1]{Jaswal} allows a small prescribed perturbation in
+the torus construction of \cite[Section 6.4]{AB}. We need a continuous
+choice of the resulting correction. We give the details since existence
+alone would not justify the fixed point argument below.
+
+\begin{lemma}\label{lem:landing}
+Under the profile hypothesis there are $L_0\ge1$, $\epsilon_0>0$,
+$C_0<\infty$ and a finite-dimensional real space $E$ of smooth compactly
+supported divergence-free fields on $\mathbb R^3$, with norm
+$\|a\|_E=\|\nabla a\|_{L^2(\mathbb R^3)}$, with the following property.
+For every $L\ge L_0$ there are a smooth $A_L\in X_L$ and a Lipschitz map
+\[
+ \Gamma_L:\{\chi\in X_L:\|\chi\|_{X_L}\le\epsilon_0\}
+        \longrightarrow \{a\in E:\|a\|_E\le C_0\}.
+\]
+For each smooth $\chi$ in this ball, the datum
+$A_L+\chi+\Pi_L\Gamma_L(\chi)$ gives a smooth unforced solution $U$
+of viscosity one on $[0,1)\times\mathbb T_L^3$ satisfying
+\[
+ c(1-t)^{-1/4}\le \|U(t)\|_{X_L}\le C(1-t)^{-1/4}
+ \qquad (0\le t<1)
+\]
+for positive constants independent of $L$ and $\chi$.
+\end{lemma}
+
+\begin{proof}
+Use $E$ and $0<\kappa<1/4$ from \cite[Proposition 4.3]{AB}.
+For all large $L$ the supports in $E$ lie in the ball of radius $L/8$.
+Every such field has integral zero, by integrating
+$a_j=\operatorname{div}(y_j a)$, and $\Pi_L:E\to X_L$ is an isometry
+by \cite[(6.1)]{AB}. Set
+\[
+ Y_L=\left\{z\in C([0,1);X_L):
+    \|z\|_{Y_L}=\sup_{0\le t<1}(1-t)^{1/4-\kappa}\|z(t)\|_{X_L}
+                  <\infty\right\}.
+\]
+Denote the heat evolution by $\mathcal H\chi(t)=e^{t\Delta}\chi$
+and the symmetric bilinear Duhamel term of \cite[(4.6)]{AB} on this
+torus by $\mathcal B_L$, with the sign for which the mild equation reads
+$U=\mathcal H U(0)+\mathcal B_L(U,U)$. By \cite[Lemma 4.7 and Section 6.4]{AB},
+\[
+ \|\mathcal H\chi\|_{Y_L}\le\|\chi\|_{X_L},\qquad
+ \|\mathcal B_L(z,z')\|_{Y_L}\le C_B\|z\|_{Y_L}\|z'\|_{Y_L},
+\]
+with $C_B$ independent of $L$.
+
+Let $U^a$ be the periodized cutoff at radius $L/8$ of
+\cite[Section 6.2]{AB}, and set $A_L=U^a(0)$,
+$F^a=U^a-\mathcal H A_L-\mathcal B_L(U^a,U^a)$.
+By \cite[Lemma 6.2]{AB},
+\[
+ \|F^a\|_{Y_L}\le C_1 L^{-1/2},\qquad
+ c_*-C_1 L^{-1/2}\le (1-t)^{1/4}\|U^a(t)\|_{X_L}\le C_1
+\]
+with $c_*>0$. Fix the linear right inverse $\mathcal R_L$ constructed
+by the Neumann series in \cite[Section 6.4]{AB} from
+\cite[Lemma 6.3]{AB}. For every $g\in Y_L$, writing
+$(\gamma,z)=\mathcal R_L g$, we have
+\[
+ z-2\mathcal B_L(U^a,z)-\mathcal H\Pi_L\gamma=g,\qquad
+ \|z\|_{Y_L}\le C_R\|g\|_{Y_L},
+\]
+where $\gamma\in E$ and $C_R$ is uniform. This inverse is fixed before
+$\chi$ is chosen.
+
+Following \cite[Lemma 4.8]{AB}, put $D=\epsilon_0+C_1 L_0^{-1/2}$
+and $r=2C_R D$. Take $L_0$ sufficiently large and $\epsilon_0$
+sufficiently small that
+\[
+ 2C_B C_R r\le \tfrac12,\qquad C_1 L_0^{-1/2}+r\le c_*/2.
+\]
+For all the allowed $\chi$, use the same closed ball of radius $r$ in
+$Y_L$. The map taking $z$ to the second component of
+\[
+ \mathcal R_L\big(\mathcal H\chi-F^a+\mathcal B_L(z,z)\big)
+\]
+has norm at most $C_R D+C_B C_R r^2\le 3r/4$ there and Lipschitz
+constant at most $1/2$. Write $z_\chi$ for its fixed point, and
+$\Gamma_L(\chi)$ for the first component at that point. Comparing two
+fixed point equations gives
+\[
+ \|z_\chi-z_{\chi'}\|_{Y_L}\le 2C_R\|\chi-\chi'\|_{X_L}.
+\]
+At time zero the Duhamel terms and $F^a$ vanish. Hence
+$\Pi_L\Gamma_L(\chi)=z_\chi(0)-\chi$.
+The isometry gives $\|\Gamma_L(\chi)\|_E\le r+\epsilon_0=:C_0$
+and Lipschitz constant at most $2C_R+1$.
+
+Substitution in the right inverse identity gives the mild equation for
+$U=U^a+z_\chi$ with the stated datum. Since
+$(1-t)^{1/4}\|z_\chi(t)\|_{X_L}\le r$, the two bounds follow.
+For smooth data, smoothness follows from \cite[Lemma 2.3]{AB} after
+rescaling to period one as in \cite[Section 6.4]{AB}.
+\end{proof}
+
+\subsection{Prescribing the blow-up time on the unit torus}
+
+Fix a smooth mean-zero solenoidal field $b$ on $\mathbb T^3$,
+$2<q\le\infty$, an initial norm tolerance $\epsilon>0$ and a finite set
+$F\subset\mathbb Z^3$ of frequencies to leave unchanged. Prescribe any
+$0<T<L_0^{-2}$. Define
+\[
+ (\mathcal D_L f)(x)=L f(Lx),\qquad
+ \|\mathcal D_L f\|_{X_1}=L^{1/2}\|f\|_{X_L}.
+\]
+Take $I=[T^{-1/2},(2/T)^{1/2}]$ and
+$K=\{a\in E:\|a\|_E\le C_0\}$. On the compact set $I\times K$ use the
+targets
+\[
+ V_{L,a}=\mathcal D_L(A_L+\Pi_L a).
+\]
+These are continuous in the smooth topology. Indeed, by
+\cite[(5.1) and Section 6.2]{AB} the first term on the centered unit
+cell is
+\[
+ (\mathcal D_L A_L)(x)=\nabla_x\times\big(\eta(8x)\mathcal A(Lx)\big),
+ \qquad
+ \mathcal A(y)=\int_0^1 \sigma W(0,\sigma y)\times y\,d\sigma ,
+\]
+where $\eta$ is a fixed smooth cutoff supported in the closed unit ball.
+The other term is $L a(Lx)$ on this cell. Both vanish outside the
+closed ball of radius $1/8$ there. Smoothness of $\mathcal A$ and finite
+dimensionality of $E$ give the asserted continuity.
+
+Apply Theorem~\ref{thm:steering} at $b$ to the whole family, choosing
+the polynomial initial fields.
+We obtain smooth solutions $v_{L,a}$ up to a common time $0<s<T/2$,
+with initial data within $\epsilon$ of $b$ in the indicated Besov norm,
+agreeing with $b$ in the Fourier coefficients on $F$, and with
+\[
+ \sup_{(L,a)\in I\times K}\|v_{L,a}(s)-V_{L,a}\|_{H^1(\mathbb T^3)}
+      < \epsilon_0.
+\]
+Now fix $L=(T-s)^{-1/2}\in I$. This order of choices avoids any need
+for continuity of $\Gamma_L$ in $L$. The endpoints depend continuously
+on $a$ in $H^1$ by continuous dependence of smooth solutions on their
+initial data up to the common time. The mean is conserved. Since
+$L^{-1/2}\le 1$, the map
+\[
+ \chi(a)=\mathcal D_L^{-1}\big(v_{L,a}(s)-V_{L,a}\big)
+\]
+is continuous into the domain of $\Gamma_L$, with smooth values.
+Brouwer's theorem applied to $a\mapsto\Gamma_L(\chi(a))$ on $K$ gives
+$a_*\in K$ with $a_*=\Gamma_L(\chi(a_*))$. For $E=\{0\}$ this holds
+directly. Consequently, with $\chi_*=\chi(a_*)$,
+\[
+ v_{L,a_*}(s)=
+ \mathcal D_L\big(A_L+\chi_*+\Pi_L\Gamma_L(\chi_*)\big).
+\]
+In particular the entire endpoint error has been included in the
+prescribed perturbation.
+
+By Lemma~\ref{lem:landing} the continuation for $s\le t<T=s+L^{-2}$
+is $\mathcal D_L U(L^2(t-s))$ for the solution with perturbation
+$\chi_*$. Smooth local uniqueness at $s$ gives a single smooth solution.
+Since $L^{1/2}(1-L^2(t-s))^{-1/4}=(T-t)^{-1/4}$, its gradient norm
+is bounded above and below by positive multiples of $(T-t)^{-1/4}$
+on this last interval. Thus its smooth lifespan is exactly $T$.
+Taking $b=0$ gives arbitrarily small initial data.
+
+\medskip
+\noindent\textbf{Other sequence norms.}
+The last argument uses the initial norm only in Theorem~\ref{thm:steering}.
+Thus it gives the same prescribed lifespans for every $\Bspace$ failing
+\eqref{eq:regular}. This completes the proof of Theorem~\ref{thm:outcome}
+and the asserted extension.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{9}
+
+\bibitem{AB}
+L.~Alp\"oge and T.~Buckmaster,
+\emph{Finite-time blow-up for the Navier--Stokes equations},
+preprint, 20 November 2026,
+\url{https://github.com/tristanbuckmaster/navier-stokes/tree/ad53419de079eb8f95f60313473374624a348546}
+
+\bibitem{BP}
+J.~Bourgain and N.~Pavlovi\'c,
+\emph{Ill-posedness of the Navier--Stokes equations in a critical space in 3D},
+J.~Funct.~Anal. \textbf{255} (2008), 2233--2247,
+\url{https://arxiv.org/abs/0807.0882}
+
+\bibitem{CLY}
+Z.~Chen, S.~Liu, and Z.~Yin,
+\emph{Uniqueness and non-uniqueness of smooth solutions to the incompressible
+Navier--Stokes equations in critical Besov spaces $\dot B^{-1}_{\infty,q}$},
+\url{https://arxiv.org/abs/2611.25612v1}
+
+\bibitem{CD}
+A.~Cheskidov and M.~Dai,
+\emph{Norm inflation for generalized Navier--Stokes equations},\\
+\url{https://arxiv.org/abs/1212.3801v3}
+
+\bibitem{Jaswal}
+M.~Jaswal,
+\emph{A remark on the density of blow-up data for the Navier--Stokes equations},
+preprint, 21 November 2026,
+\url{https://hexagonmath.org/2611.00874v1}
+
+\bibitem{KT}
+H.~Koch and D.~Tataru,
+\emph{Well-posedness for the Navier--Stokes equations},
+Adv.~Math. \textbf{157} (2001), 22--35,\\
+\url{https://math.berkeley.edu/~tataru/papers/nas.pdf}
+
+\end{thebibliography}
+
+\end{document}
