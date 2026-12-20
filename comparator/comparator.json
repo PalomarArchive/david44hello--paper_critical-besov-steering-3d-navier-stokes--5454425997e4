@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "CriticalBesovNS",
+  "definition_names": [],
+  "theorem_names": [
+    "CriticalBesovNS.lem_2_1_pulse",
+    "CriticalBesovNS.thm_3_1_smooth_mild_equivalence",
+    "CriticalBesovNS.thm_1_2_uniform_steering",
+    "CriticalBesovNS.thm_1_2_uniform_steering_symm_and_mean",
+    "CriticalBesovNS.thm_1_1a_global_density",
+    "CriticalBesovNS.thm_1_1a_global_density_symm",
+    "CriticalBesovNS.thm_1_1a_density_extensions",
+    "CriticalBesovNS.thm_1_1c_ellq_criterion",
+    "CriticalBesovNS.thm_1_1c_regular_threshold",
+    "CriticalBesovNS.lem_4_1_continuous_correction",
+    "CriticalBesovNS.thm_1_1b_prescribed_lifespan",
+    "CriticalBesovNS.thm_1_1b_prescribed_lifespan_symm",
+    "CriticalBesovNS.thm_1_1b_density_extensions",
+    "CriticalBesovNS.nonvacuity_dyadic_partition"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

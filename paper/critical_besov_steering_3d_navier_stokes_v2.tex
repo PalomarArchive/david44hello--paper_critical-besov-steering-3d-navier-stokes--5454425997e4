@@ -30,9 +30,12 @@
 \subjclass[2020]{Primary 35Q30, 76D05; Secondary 35B44, 42B35}
 \keywords{Navier--Stokes equations, critical Besov spaces, steering, finite-time blow-up, global regularity, self-similar profiles}
 
+\usepackage{xurl}
+\urlstyle{same}
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -53,15 +56,17 @@ smooth lifespan are also dense. A continuous finite-dimensional correction turns
 approximate steering into exact blow-up at the prescribed time. The threshold $q=2$
 is sharp by small-data regularity. More generally, the dividing condition for
 symmetric norms on the sequence of weighted dyadic amplitudes is control of the
-square sum.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+square sum. These results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
 \footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
 \item \textbf{\detokenize{2026-12-20, 16:05 UTC}} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes/tree/v1}).
 \item \textbf{\detokenize{2026-12-20, 16:05 UTC}} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25456572}{doi:10.5281/zenodo.\detokenize{25456572}} (latest version at \href{https://doi.org/10.5281/zenodo.25456571}{doi:10.5281/zenodo.\detokenize{25456571}}).
+\item \textbf{2026-12-20, 18:39 UTC} --- v2 (this version; Zenodo draft reserved; added Lean~4 formalization, mathematics unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25460043}{doi:10.5281/zenodo.25460043} and GitHub \url{https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes/tree/v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes/tree/v2/lean} Details: Theorem~1.2, Lemma~2.1 and the $\ell^q$ criterion use only Mathlib. The global and regularity results in Theorem~1.1 use the Koch--Tataru and Jaswal estimates and dyadic heat bounds. Lemma~4.1 and the prescribed-lifespan result in Theorem~1.1 assume the nonzero profile in Section~4 and the analytic results of Alp\"oge and Buckmaster. Prescribing the lifespan also uses Brouwer's fixed-point theorem and Fourier continuity for smooth families. Both finite-$q$ density extensions use a uniform multiplier bound. The numerical profile certificate was not checked.}
 \footnotetext[3]{Polished version of paper forthcoming.}
+\setcounter{footnote}{3}
 
 \section{Introduction and main results}
 Work on $\Torus=\mathbb R^3/\mathbb Z^3$ at viscosity one:
