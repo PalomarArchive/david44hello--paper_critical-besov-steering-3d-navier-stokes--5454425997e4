@@ -10,6 +10,7 @@ This guide explains the structure of the `CriticalBesovNS` Lean 4 formalization,
 - `CriticalBesovNS/Defs/ExternalInputs.lean`: explicit named hypothesis structures (zero custom axioms) for all cited external results.
 - `CriticalBesovNS/Paper/Statements.lean`: all 14 mapped paper declarations (13 mathematical theorems/lemmas plus dyadic-partition non-vacuity).
 - `CriticalBesovNS/Proofs/`: nine proof modules (`WienerCore`, `LocalFlow`, `SmoothFlow`, `SequenceNorms`, `Landing`, `PulseAlgebra`, `PulseLemma`, `Steering`, `PrescribedBlowup`).
+- `RegistryChallenge.lean`, `RegistrySolution.lean`, `comparator.json`, `formalization.yaml`: standalone Mathlib-only registry comparison for **Theorem 1.2 alone** (`CriticalBesovNS.Registry.thm_1_2_uniform_steering`, unconditional, zero `ExternalInputs`, retaining both alternatives and both smooth Fréchet continuity statements, with a single intentional placeholder in `RegistryChallenge.lean` discharged by `RegistrySolution.lean` via a private import of `CriticalBesovNS`). This standalone entry covers only Theorem 1.2 and excludes prescribed-lifespan, blow-up, Section 4 profile hypotheses, global density corollaries, and separate symmetric-norm or nonzero-mean extensions.
 
 ## 2. Mapped Declarations and Proof Status
 
@@ -24,12 +25,13 @@ All 14 declarations in `CriticalBesovNS/Paper/Statements.lean` depend only on Le
 - `CriticalBesovNS.nonvacuity_dyadic_partition`: constructive witness inhabiting `DyadicPartition`.
 
 ### Proved given `KochTataruJaswalInput`
-- `CriticalBesovNS.thm_1_1a_global_density`, `CriticalBesovNS.thm_1_1a_global_density_symm`, `CriticalBesovNS.thm_1_1a_density_extensions` (Theorem 1.1(a), Section 1.1, and full-space / smooth-closure density extensions; the finite-`q` (`2 < q < ∞`) density extension additionally takes `HasUniformMultiplierBound P`).
-- `CriticalBesovNS.thm_1_1c_regular_threshold` (Theorem 1.1(c) and Section 1.1 regular-side global smoothness and pre-lifespan stability).
+*(Note: the paper's Theorem 1.1 is unlettered; `thm_1_1a_*`, `thm_1_1b_*`, and `thm_1_1c_*` are library labels for its three conclusions — global smooth density, conditional prescribed-lifespan blow-up, and the `q ≤ 2` regular threshold.)*
+- `CriticalBesovNS.thm_1_1a_global_density`, `CriticalBesovNS.thm_1_1a_global_density_symm`, `CriticalBesovNS.thm_1_1a_density_extensions` (global smooth density conclusion of Theorem 1.1, Section 1.1, and full-space / smooth-closure density extensions; the finite-`q` (`2 < q < ∞`) density extension additionally takes `HasUniformMultiplierBound P`).
+- `CriticalBesovNS.thm_1_1c_regular_threshold` (`q ≤ 2` regular-threshold conclusion of Theorem 1.1 and Section 1.1 regular-side global smoothness and pre-lifespan stability).
 
 ### Proved explicitly conditional on the Section 4 Alpöge–Buckmaster profile hypothesis
 - `CriticalBesovNS.lem_4_1_continuous_correction` (Lemma 4.1): given `AlpoegeBuckmasterProfileHypothesis` and `AlpoegeBuckmasterAnalyticInput prof`.
-- `CriticalBesovNS.thm_1_1b_prescribed_lifespan`, `CriticalBesovNS.thm_1_1b_prescribed_lifespan_symm`, `CriticalBesovNS.thm_1_1b_density_extensions` (Theorem 1.1(b), Section 4.2, and density extensions): given `AlpoegeBuckmasterProfileHypothesis`, `AlpoegeBuckmasterAnalyticInput prof`, `BrouwerFixedPointInput`, and `SmoothCompactFourierInput` (with the finite-`q` (`2 < q < ∞`) density extension additionally taking `HasUniformMultiplierBound P`).
+- `CriticalBesovNS.thm_1_1b_prescribed_lifespan`, `CriticalBesovNS.thm_1_1b_prescribed_lifespan_symm`, `CriticalBesovNS.thm_1_1b_density_extensions` (conditional prescribed-lifespan conclusion of Theorem 1.1, Section 4.2, and density extensions): given `AlpoegeBuckmasterProfileHypothesis`, `AlpoegeBuckmasterAnalyticInput prof`, `BrouwerFixedPointInput`, and `SmoothCompactFourierInput` (with the finite-`q` (`2 < q < ∞`) density extension additionally taking `HasUniformMultiplierBound P`).
 
 **Explicit scope qualification:** Every finite-time blow-up and prescribed-lifespan result is strictly conditional on `AlpoegeBuckmasterProfileHypothesis`. No unconditional blow-up and no verification of any numerical or interval-arithmetic profile certificate is claimed.
 

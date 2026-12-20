@@ -1,0 +1,248 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniform continuous H¹ steering for 3D periodic Navier-Stokes in critical Besov spaces"
+  description: >-
+    Formalizes in Lean 4 the unconditional uniform continuous H¹ steering
+    theorem (Theorem 1.2 alone) from D. Goel, "Tiny Critical Besov Changes
+    Steer 3D Navier-Stokes Flows Anywhere and Trigger Prescribed Self-Similar
+    Blow-Up" (v2, Zenodo 25460043, Section 1, lines 106-120). On the three-dimensional
+    unit torus 𝕋³ = ℝ³/ℤ³ at viscosity 1, for every Littlewood-Paley dyadic
+    partition P, every 2 < q <= ∞ (including q = ∞), every base smooth
+    mean-zero divergence-free field b in 𝒱, every compact metric space Λ, every
+    target family V : Λ -> 𝒱 continuous in the smooth Fréchet topology
+    (IsSmoothContinuous V), every ε, δ, τ > 0, and every finite set F of
+    Fourier modes in ℤ³, the unforced periodic 3D incompressible Navier-Stokes
+    flow admits both stated variants as a conjunction: (1) there exist a single
+    common positive time 0 < s < τ across Λ, a single finite set S_supp disjoint
+    from F containing the Fourier support of every perturbation u0 lam - b
+    (individual supports may differ), and a smooth-Fréchet-continuous family
+    u0 : Λ -> 𝒱 such that for every lam in Λ, s < T_*(u0 lam), u0 lam matches b
+    on F, ‖u0 lam - b‖_{Ḃ^{-1}_{∞,q}} < ε, and the smooth Navier-Stokes
+    solution u from u0 lam satisfies ‖u(s) - V lam‖_{H¹} < δ; and (2)
+    alternatively, with its own common positive time 0 < s < τ and
+    smooth-Fréchet-continuous family u0 : Λ -> 𝒱, the initial fields u0 lam
+    themselves are all trigonometric polynomials satisfying the same lifespan,
+    mode-preservation on F, critical Besov proximity, and uniform H¹ steering
+    bounds. The proof is completely unconditional from Mathlib v4.35.0, using
+    no external analytic packages and no Section 4 blow-up profile assumption.
+    This standalone entry compares Theorem 1.2 alone and does not register the
+    full paper: prescribed-lifespan results, finite-time blow-up, Section 4
+    profile hypotheses and numerical certificates, global smooth density
+    corollaries, and separate symmetric-norm or nonzero-mean Galilean
+    extensions in the repository are outside this comparison.
+  authors:
+    - "Dave Goel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Dave Goel"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35Q30", "76D05", "42B35"]
+
+sources:
+  - title: "Tiny Critical Besov Changes Steer 3D Navier-Stokes Flows Anywhere and Trigger Prescribed Self-Similar Blow-Up"
+    authors:
+      - "Dave Goel"
+    id: "10.5281/zenodo.25456571"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25460043"
+    relationship: "formalizes"
+    note: >-
+      Concept DOI 10.5281/zenodo.25456571; this entry formalizes Theorem 1.2
+      alone from the v2 edition (Zenodo 25460043, December 20, 2026, Section 1,
+      lines 106-120), including both alternatives (common finite perturbation
+      support bound disjoint from F, and trigonometric polynomial initial data)
+      and both smooth Fréchet continuity statements. Internally derives the
+      single-pulse lemma (Lemma 2.1) and smooth-mild equivalence (Section 3.1)
+      from Mathlib. Other results in the manuscript (Theorem 1.1,
+      Section 1.1 symmetric-norm extensions, Section 3.3 nonzero-mean Galilean
+      reduction, Lemma 4.1, and prescribed-lifespan / blow-up results) are
+      outside this comparison.
+    author_endorsement: "participated"
+  - title: "Ill-posedness of the Navier-Stokes equations in a critical space in 3D"
+    authors:
+      - "J. Bourgain"
+      - "N. Pavlović"
+    id: "arXiv:0807.0882"
+    type: "paper"
+    location: "https://arxiv.org/abs/0807.0882"
+    relationship: "background"
+    note: >-
+      Published in J. Funct. Anal. 255 (2008), 2233-2247 (Theorem 1.1).
+      Background origin for norm inflation of the 3D incompressible
+      Navier-Stokes equations in the critical Besov space Ḃ^{-1}_{∞,∞}; not
+      assumed as a hypothesis in the proof.
+    author_endorsement: "not-contacted"
+  - title: "Norm inflation for generalized Navier-Stokes equations"
+    authors:
+      - "A. Cheskidov"
+      - "M. Dai"
+    id: "arXiv:1212.3801"
+    type: "paper"
+    location: "https://arxiv.org/abs/1212.3801v3"
+    relationship: "background"
+    note: >-
+      Background literature (Theorem 1.1 and eqs. (4.13)-(4.17)) establishing
+      periodic norm inflation for q > 2 using two coordinate-direction
+      polarizations; not assumed as a hypothesis in the proof.
+    author_endorsement: "not-contacted"
+  - title: "Uniqueness and non-uniqueness of smooth solutions to the incompressible Navier-Stokes equations in critical Besov spaces Ḃ^{-1}_{∞,q}"
+    authors:
+      - "Z. Chen"
+      - "S. Liu"
+      - "Z. Yin"
+    id: "arXiv:2611.25612"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.25612v1"
+    relationship: "background"
+    note: >-
+      Background literature (Section 1.2) using a related distribution of
+      amplitudes across scales in Ḃ^{-1}_{∞,q}; not assumed as a hypothesis in
+      the proof.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes/commit/7062b61b93ad8932ef6ab4bbc6d1089a438b41b8"
+    relationship: "builds-on"
+    note: >-
+      Reuses the published 14-target CriticalBesovNS Lean 4.35.0 proof library
+      from the paper's v2 release commit unchanged (including its frozen
+      definitions and proofs of Lemma 2.1, Section 3.1, and Theorem 1.2). This
+      standalone Palomar package adds Mathlib-only RegistryChallenge.lean,
+      RegistrySolution.lean (privately importing CriticalBesovNS),
+      comparator.json, and formalization.yaml comparing Theorem 1.2 alone.
+
+status:
+  scope: >-
+    Formalizes Theorem 1.2 alone (CriticalBesovNS.Registry.thm_1_2_uniform_steering)
+    unconditionally from Mathlib v4.35.0, retaining both alternatives and both
+    smooth Fréchet continuity statements (for the target family V and the chosen
+    initial data u0), with a single common positive time 0 < s < τ per
+    alternative (each alternative may use its own time and data), and in the
+    first alternative a single finite set S_supp disjoint from F containing all
+    perturbation supports u0 lam - b (individual supports may differ).
+    The standalone RegistryChallenge imports Mathlib only, defines the concrete
+    Fourier, dyadic Besov, smooth Fréchet, H¹, and mild/smooth Navier-Stokes
+    flow structures without any ExternalInputs module, and contains a single
+    intentional placeholder checked by Comparator against RegistrySolution
+    (which privately imports CriticalBesovNS and contains zero placeholders).
+    Additional modules in the repository (Theorem 1.1 global-density,
+    prescribed-lifespan, and regular-threshold results, symmetric-norm
+    and nonzero-mean extensions, Lemma 4.1, dyadic-partition non-vacuity
+    witness, and comparator/ full 14-target check) remain outside this
+    comparison; no prescribed-lifespan, blow-up, or Section 4 profile claim is
+    part of this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini"
+        - "OpenAI Codex"
+      framework: "Lean 4 / Lake / Mathlib v4.35.0"
+      tool_setup: >-
+        Under Dave Goel's supervision: (1) the underlying CriticalBesovNS proof
+        library was authored by Google Gemini sessions; a separate OpenAI Codex
+        verifier session independently cold-built the library and ran native
+        leanchecker, leanchecker-paranoid, and seven whole-library export
+        checker runs including standalone NanoDa 0.4.32, while the Google
+        Gemini lead ran the three lake comparator modes and the OpenAI Codex
+        verifier independently audited the comparator inputs, configurations,
+        and logs; a separate OpenAI Codex reader session independently audited
+        statement and scope fidelity;
+        (2) the standalone Mathlib-only RegistryChallenge, RegistrySolution,
+        comparator.json, and formalization.yaml packaging was authored by the
+        returning Google Gemini lead session from the proof library (explicitly
+        disclosed author continuity), with independent verification, statement
+        and scope reading, and packaging audit performed by separate independent
+        OpenAI Codex sessions that authored zero code in either the proof
+        library or this registry package.
+      prompting_notes: >-
+        Iterative statement-lock signature audit, Lean 4 proof and standalone
+        Mathlib-only Challenge authoring, and independent verification against
+        pinned Mathlib v4.35.0.
+  notes: >-
+    Dave Goel supervised the project and assumes responsibility for the
+    formalization. Author continuity on the standalone packaging and strict
+    separation from independent verification and reading sessions are detailed
+    in automation.methods[0].tool_setup.
+
+fidelity:
+  divergences: >-
+    (1) Smooth mean-zero divergence-free fields on 𝕋³ = ℝ³/ℤ³ are represented
+    concretely by their Fourier coefficients k -> f̂(k) in ℂ³ with reality
+    f̂(-k) = conj(f̂(k)), mean-zero f̂(0) = 0, incompressibility k · f̂(k) = 0,
+    and rapid decay (1 + |k|)^m |f̂(k)| in ℓ¹(ℤ³) for all m in ℕ, with the
+    smooth Fréchet topology generated by the seminorms smoothDist m; mild and
+    smooth Navier-Stokes solutions are formulated via the Fourier Duhamel
+    integral equation (IsMildSolOn, IsSmoothSolOn) with maximal smooth lifespan
+    defined as the supremum of times admitting a smooth solution.
+    (2) Both alternatives of Theorem 1.2 are combined as an explicit
+    conjunction, allowing each alternative its own common time 0 < s < τ and
+    continuous initial-data family u0 : Λ -> SmoothField; in the first
+    alternative, individual perturbation supports may vary inside the single
+    common finite set S_supp disjoint from F.
+    (3) The theorem is universally quantified over an arbitrary smooth even
+    Littlewood-Paley dyadic partition P : DyadicPartition; a constructive
+    inhabitant nonvacuity_dyadic_partition is proved in the underlying proof
+    library (outside this comparison) confirming that DyadicPartition is
+    nonempty.
+    (4) In the internal proofs (Proofs/SmoothFlow.lean), weighted polynomial
+    and Gevrey regularity bounds are reduced to the Wiener Banach path space
+    C([0, T], A(𝕋³)) via explicit rescaling maps rather than constructing
+    separate Banach spaces for each weight.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex"
+  notes: >-
+    Completed prior to this commit: (1) the underlying CriticalBesovNS library
+    passed independent OpenAI Codex cold-build verification (native
+    leanchecker/leanchecker-paranoid and seven whole-library export checker
+    runs including standalone NanoDa 0.4.32), three-mode lake comparator runs
+    by the proof-library lead with independent OpenAI Codex audit of comparator
+    inputs and logs, and a separate independent OpenAI Codex final statement
+    and scope reading; (2) separate independent OpenAI Codex sessions
+    (packaging operator and scope reader) completed scope selection for Theorem
+    1.2 alone; (3) the packaging author verified standalone Mathlib-only
+    compilation of RegistryChallenge.lean, lake comparator acceptance
+    (standard, paranoid, and standalone NanoDa 0.4.32 on code-identical
+    Challenge/Solution bytes plus a changed-definition negative control), and
+    #print axioms purity on [propext, Classical.choice, Quot.sound]. Independent
+    cold-build verification, separate final reading, and operator checks of
+    this exact packaged commit are performed separately after the commit is
+    frozen and are not claimed complete inside this file. No external human
+    peer review is claimed.
+
+alignment:
+  namespace: "CriticalBesovNS.Registry"
+  statements:
+    - source: "Theorem 1.2 (v2 manuscript, Section 1, lines 106-120)"
+      lean: "CriticalBesovNS.Registry.thm_1_2_uniform_steering"
+      module: "RegistryChallenge"
+      status: "proved"
+      note: >-
+        Unconditional uniform continuous H¹ steering over compact metric target
+        families V : Λ -> SmoothField (assuming IsSmoothContinuous V) in
+        Ḃ^{-1}_{∞,q}(𝕋³) for every 2 < q <= ∞ (including q = ∞), every
+        DyadicPartition P, base field b, tolerances ε, δ, τ > 0, and finite
+        protected mode set F. Proves both alternatives as a conjunction (each
+        with its own single common positive time 0 < s < τ across Λ and
+        smooth-Fréchet-continuous initial data u0 : Λ -> SmoothField): (1)
+        perturbations u0 lam - b supported inside a common finite set S_supp
+        disjoint from F (individual supports may differ); (2) trigonometric
+        polynomial initial data u0 lam preserving F. Zero external analytic
+        hypotheses and zero Section 4 profile assumptions.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib (v4.35.0). Informed by prior critical Besov
+  ill-posedness and norm-inflation literature of Bourgain-Pavlović (2008),
+  Cheskidov-Dai (2012), and Chen-Liu-Yin (2026), proved unconditionally from
+  Mathlib without external analytic axioms or hypotheses.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-"""Check the kernel dependencies of declarations in CLAIM_MAP.tsv."""
+"""Check the kernel dependencies of declarations in CLAIM_MAP.tsv and RegistrySolution."""
 
 import argparse
 import csv
@@ -17,6 +17,12 @@ FORBIDDEN = re.compile(
     r"\b(?:sorry|admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
     r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
 )
+FORBIDDEN_CHALLENGE = re.compile(
+    r"\b(?:admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
+    r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
+)
+REGISTRY_CHALLENGE = "RegistryChallenge.lean"
+REGISTRY_DECLS = ["CriticalBesovNS.Registry.thm_1_2_uniform_steering"]
 IDENT = r"[^\W\d][\w']*"
 NAME = re.compile(rf"{IDENT}(?:\.{IDENT})*")
 REPORT = re.compile(
@@ -30,7 +36,7 @@ def fail_walk(error):
 
 
 def scan_sources():
-    """Scan local Lean files, including comments, strings and hidden files."""
+    """Scan local Lean files, excluding only RegistryChallenge.lean from the sorry scan."""
     violations = []
     for folder, dirs, files in os.walk(ROOT, onerror=fail_walk):
         dirs[:] = sorted(d for d in dirs if d not in {".git", ".lake"})
@@ -40,9 +46,16 @@ def scan_sources():
             path = Path(folder) / filename
             rel = path.relative_to(ROOT).as_posix()
             source = path.read_text(encoding="utf-8")
-            for match in FORBIDDEN.finditer(source):
+            pattern = FORBIDDEN_CHALLENGE if rel == REGISTRY_CHALLENGE else FORBIDDEN
+            for match in pattern.finditer(source):
                 line = source.count("\n", 0, match.start()) + 1
                 violations.append(f"{rel}:{line}: {match.group()}")
+            if rel == REGISTRY_CHALLENGE:
+                sorry_hits = re.findall(r"\bsorry\b", source)
+                if len(sorry_hits) != 1:
+                    violations.append(
+                        f"{rel}: expected 1 intentional placeholder, found {len(sorry_hits)}"
+                    )
     if violations:
         raise ValueError("Forbidden Lean source constructs:\n" + "\n".join(violations))
 
@@ -104,6 +117,25 @@ def probe(names):
     return parse_reports(names, run.stdout)
 
 
+def probe_registry():
+    if not (ROOT / "RegistrySolution.lean").is_file():
+        return {}
+    subprocess.run(
+        ["lake", "--no-cache", "build", "RegistryChallenge", "RegistrySolution"],
+        cwd=ROOT, stdout=sys.stderr, check=True,
+    )
+    query = "import RegistrySolution\n" + "".join(
+        f"#print axioms {name}\n" for name in REGISTRY_DECLS
+    )
+    run = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT,
+                         input=query, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         encoding="utf-8")
+    if run.returncode:
+        sys.stderr.write(run.stdout)
+        run.check_returncode()
+    return parse_reports(REGISTRY_DECLS, run.stdout)
+
+
 def parse_reports(names, output):
     reports = {}
     for match in REPORT.finditer(output):
@@ -117,7 +149,7 @@ def parse_reports(names, output):
         reports[name] = sorted(axioms)
     expected = set(names)
     if reports.keys() != expected:
-        raise ValueError(f"Axiom reports differ from CLAIM_MAP.tsv: missing {sorted(expected - reports.keys())}, "
+        raise ValueError(f"Axiom reports differ from expected list: missing {sorted(expected - reports.keys())}, "
                          f"unexpected {sorted(reports.keys() - expected)}")
     return reports
 
@@ -171,8 +203,10 @@ def main():
         return
     if (ROOT / "AUDIT.md").read_bytes() != report.encode("utf-8"):
         raise ValueError("AUDIT.md differs from Lean's reports. Inspect python3 scripts/audit.py --markdown")
-    print(f"Audited {len(locations)} distinct declarations across {mapped} mapped rows ({unmapped} unmapped).")
-    print("PASS AUDIT.md matches the permitted axiom reports.")
+    reg_reports = probe_registry()
+    print(f"Audited {len(locations)} distinct declarations across {mapped} mapped rows ({unmapped} unmapped), "
+          f"plus {len(reg_reports)} standalone registry declaration(s).")
+    print("PASS AUDIT.md and RegistrySolution match the permitted axiom reports.")
 
 
 if __name__ == "__main__":
